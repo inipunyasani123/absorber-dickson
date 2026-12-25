@@ -25,13 +25,13 @@ export default async function LembarData({ params }: { params: Promise<{ slug: s
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: p.nama,
-    sku: p.kode,
-    description: p.uraian,
-    image: `${SITE}${p.image}`,
-    brand: { '@type': 'Brand', name: 'PT Dickson Synergy' },
-    additionalProperty: p.spek.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+    // Bukan Product: tidak ada harga atau ulasan, dan Google menandai Product tanpa keduanya sebagai tidak valid.
+    '@type': 'ItemPage',
+    name: `${p.nama} · Lembar Data ${p.kode}`,
+    description: p.ringkas,
+    url: `${SITE}/produk/${p.slug}`,
+    inLanguage: 'id',
+    about: { '@type': 'Thing', name: p.nama, identifier: p.kode, description: p.uraian, image: `${SITE}${p.image}` },
   };
 
   return (

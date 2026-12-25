@@ -31,23 +31,17 @@ const __jsonld = {
         "Penyedia solusi proteksi industri: ethylene absorber, silica gel, dan desiccant bersertifikat untuk rantai pasok komoditas segar.",
     },
     {
-      "@type": "Product",
-      name: "EthyleneAbsorber",
-      brand: { "@type": "Brand", name: "Dickson Synergy" },
-      description:
-        "Sachet penyerap gas etilen berbasis kalium permanganat. Satu sachet efektif untuk volume 1–2 m³ selama 30 hari (hingga 45 hari pada kondisi ideal).",
-      category: "Freshness keeper / ethylene absorber",
-      additionalProperty: [
-        { "@type": "PropertyValue", name: "Registrasi BPOM RI", value: "NA18191100273" },
-        { "@type": "PropertyValue", name: "Cakupan per sachet", value: "1–2 m³" },
-        { "@type": "PropertyValue", name: "Masa efektif", value: "30 hari (ideal 45 hari)" },
-      ],
-    },
-    {
       "@type": "CreativeWork",
       name: "EthyleneAbsorber — Konsep Korporat",
       description: "Konsep desain situs produk ethylene absorber bergaya lembar data, dibuat untuk kontes brief PT Dickson Synergy.",
       url: "https://absorber-dickson.pintuweb.id",
+      // Bukan Product: tidak ada harga atau ulasan, dan Google menandai Product tanpa keduanya sebagai tidak valid.
+      about: {
+        "@type": "Thing",
+        name: "EthyleneAbsorber",
+        description:
+          "Sachet penyerap gas etilen berbasis kalium permanganat. Satu sachet efektif untuk volume 1–2 m³ selama 30 hari (hingga 45 hari pada kondisi ideal). Registrasi BPOM RI NA18191100273.",
+      },
     },
   ],
 }
